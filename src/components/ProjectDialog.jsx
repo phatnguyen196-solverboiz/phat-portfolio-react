@@ -31,18 +31,18 @@ function ProjectShare({ slug }) {
     <div className="dialog-share">
       <button className="button button-secondary" type="button" onClick={copyProjectLink}>
         {sharedLink && !sharedLink.manual ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-        {sharedLink && !sharedLink.manual ? 'Đã sao chép' : 'Sao chép liên kết'}
+        {sharedLink && !sharedLink.manual ? 'Copied' : 'Copy link'}
       </button>
       <p className="dialog-share-status" role="status">
         {sharedLink && (sharedLink.manual
-          ? 'Bạn có thể sao chép thủ công từ ô liên kết bên dưới.'
-          : 'Đã sao chép liên kết.')}
+          ? 'Copy the project link manually from the field below.'
+          : 'Link copied to clipboard.')}
       </p>
       {sharedLink?.manual && (
         <input
           className="dialog-share-url"
           type="url"
-          aria-label="Liên kết dự án"
+          aria-label="Project link"
           value={sharedLink.url}
           readOnly
           ref={manualInput}
@@ -93,10 +93,10 @@ export default function ProjectDialog({ project, saved, onToggleSaved, onDismiss
               className="button button-secondary dialog-close"
               type="button"
               onClick={onDismiss}
-              aria-label="Đóng hộp thoại"
+              aria-label="Close dialog"
             >
               <CloseIcon size={16} />
-              Đóng
+              Close
             </button>
           </div>
 
@@ -109,7 +109,7 @@ export default function ProjectDialog({ project, saved, onToggleSaved, onDismiss
 
           {project.highlights?.length > 0 && (
             <div className="dialog-highlights">
-              <h3>Điểm nhấn chính</h3>
+              <h3>Key Highlights</h3>
               <ul>
                 {project.highlights.map((item) => (
                   <li key={item}>{item}</li>

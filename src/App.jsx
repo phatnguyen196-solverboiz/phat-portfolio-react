@@ -109,7 +109,7 @@ function Hero() {
         <p className="hero-intro">{profile.intro}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">
-            Xem dự án
+            View Projects
             <ArrowRightIcon size={16} />
           </a>
           <a
@@ -118,7 +118,7 @@ function Hero() {
             download={profile.cvFileName}
           >
             <DownloadIcon size={16} />
-            Tải CV AI Engineer
+            Download AI Engineer CV
           </a>
           <a
             className="button button-secondary"
@@ -131,7 +131,7 @@ function Hero() {
           </a>
           <button className="button button-secondary no-print" type="button" onClick={copyEmail}>
             {copiedEmail ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-            {copiedEmail ? 'Đã sao chép Email!' : 'Sao chép Email'}
+            {copiedEmail ? 'Email Copied' : 'Copy Email'}
           </button>
         </div>
         <dl className="hero-highlights">
@@ -148,7 +148,7 @@ function Hero() {
         <div className="hero-media">
           <img
             src="/images/hero.webp"
-            alt="Góc làm việc lập trình với laptop và sổ ghi chú biểu đồ vật lý"
+            alt="Developer workspace with laptop and physics notebook"
             width="1000"
             height="1000"
             fetchPriority="high"
@@ -156,7 +156,7 @@ function Hero() {
         </div>
         <div className="hero-floating-badge">
           <SparklesIcon size={15} />
-          <span>AI · Dữ liệu · ESP32 · Web</span>
+          <span>AI · Data · ESP32 · Web</span>
         </div>
       </div>
     </section>
@@ -168,8 +168,8 @@ function About({ onFilter }) {
     <section className="section shell" aria-labelledby="about-heading" id="about">
       <div className="section-heading section-heading-row">
         <div>
-          <span className="section-eyebrow">Tổng quan & Lý lịch</span>
-          <h2 id="about-heading">Giới thiệu & Năng lực</h2>
+          <span className="section-eyebrow">Overview & Resume</span>
+          <h2 id="about-heading">About & Skills</h2>
           <p>{profile.bio}</p>
         </div>
         <div className="hero-actions no-print" style={{ marginTop: 0 }}>
@@ -179,7 +179,7 @@ function About({ onFilter }) {
             download={profile.cvFileName}
           >
             <DownloadIcon size={16} />
-            Tải CV AI Engineer
+            Download AI Engineer CV
           </a>
           <button
             type="button"
@@ -187,7 +187,7 @@ function About({ onFilter }) {
             onClick={() => window.print()}
           >
             <PrinterIcon size={16} />
-            In / Xuất CV (PDF)
+            Print / Export CV (PDF)
           </button>
         </div>
       </div>
@@ -198,8 +198,8 @@ function About({ onFilter }) {
             <GraduationCapIcon size={20} />
           </span>
           <div>
-            <h3>Hồ sơ học thuật & Định hướng</h3>
-            <p>{profile.university} · Niên khóa {profile.cohort}</p>
+            <h3>Academic Profile & Credentials</h3>
+            <p>{profile.university} · Cohort {profile.cohort}</p>
           </div>
         </div>
         <dl className="cv-grid">
@@ -225,7 +225,7 @@ function About({ onFilter }) {
               </div>
               <p>{description}</p>
               {stack?.length > 0 && (
-                <ul className="skill-stack" aria-label={`Công cụ chính cho ${title}`}>
+                <ul className="skill-stack" aria-label={`Core stack for ${title}`}>
                   {stack.map((item) => (
                     <li key={item.name}>
                       <span>{item.name}</span>
@@ -235,8 +235,8 @@ function About({ onFilter }) {
                 </ul>
               )}
               <div className="skill-filter-links">
-                <span className="skill-filter-label">Dự án liên quan:</span>
-                <ul className="tag-list" aria-label={`Xem dự án theo kỹ năng ${title}`}>
+                <span className="skill-filter-label">Related projects:</span>
+                <ul className="tag-list" aria-label={`Filter projects by ${title}`}>
                   {skillTags.filter((tag) => tags.includes(tag)).map((tag) => (
                     <li key={tag}>
                       <a
@@ -256,7 +256,7 @@ function About({ onFilter }) {
       </div>
 
       <div className="journey-block">
-        <h3 className="journey-heading">Hành trình học thuật & Kỹ thuật</h3>
+        <h3 className="journey-heading">Engineering Timeline</h3>
         <ol className="timeline">
           {journey.map(({ period, org, title, detail, tags: stepTags }, index) => (
             <li className="timeline-item" key={period}>
@@ -408,20 +408,20 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader onOpenCommand={() => setCommandOpen(true)} />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About onFilter={followSkillLink} />
         <section className="section shell" aria-labelledby="projects-heading" id="projects" tabIndex={-1}>
           <div className="section-heading">
-            <span className="section-eyebrow">Thực hành</span>
-            <h2 id="projects-heading">Dự án</h2>
-            <p>Các dự án tiêu biểu về AI, dữ liệu, nhúng ESP32 và web đã công bố trên GitHub.</p>
+            <span className="section-eyebrow">Selected Work</span>
+            <h2 id="projects-heading">Projects</h2>
+            <p>Applied AI, data pipelines, ESP32 firmware, and web engineering projects published on GitHub.</p>
           </div>
           <form className="project-search no-print" role="search" onSubmit={submitSearch}>
             <div className="search-field">
-              <label htmlFor="project-query">Tìm dự án</label>
+              <label htmlFor="project-query">Search projects</label>
               <div className="search-input-wrap">
                 <span className="search-icon" aria-hidden="true">
                   <SearchIcon size={17} />
@@ -430,7 +430,7 @@ export default function App() {
                   id="project-query"
                   name="q"
                   type="search"
-                  placeholder="Ví dụ: ESP32, SQL, LLM, tiếng Việt..."
+                  placeholder="e.g. ESP32, SQL, RAG, Voice..."
                   value={searchText}
                   onChange={(event) => setSearchText(event.target.value)}
                   maxLength={100}
@@ -440,7 +440,7 @@ export default function App() {
                   <button
                     type="button"
                     className="search-clear-inline"
-                    aria-label="Xóa nội dung ô tìm kiếm"
+                    aria-label="Clear search input"
                     onClick={() => clearSearch()}
                   >
                     <CloseIcon size={15} />
@@ -448,10 +448,10 @@ export default function App() {
                 )}
               </div>
             </div>
-            <button className="button button-primary" type="submit">Tìm kiếm</button>
+            <button className="button button-primary" type="submit">Search</button>
             {filters.query && (
               <button className="button button-secondary" type="button" onClick={() => clearSearch()}>
-                Xóa tìm kiếm
+                Clear search
               </button>
             )}
           </form>
@@ -464,10 +464,12 @@ export default function App() {
               onClick={() => setSavedOnly((current) => !current)}
               ref={savedFilter}
             >
-              Đã lưu <span aria-hidden="true">{savedSlugs.size}</span>
+              Saved <span aria-hidden="true">{savedSlugs.size}</span>
             </button>
           </div>
-          <p className="results-count" role="status">{shownProjects.length} dự án</p>
+          <p className="results-count" role="status">
+            {shownProjects.length} {shownProjects.length === 1 ? 'project' : 'projects'}
+          </p>
           {shownProjects.length > 0 ? (
             <ProjectList
               projects={shownProjects}
@@ -477,7 +479,7 @@ export default function App() {
             />
           ) : (
             <div className="empty-state">
-              <p>{noSavedProjects ? 'Bạn chưa lưu dự án nào.' : 'Chưa tìm thấy dự án phù hợp.'}</p>
+              <p>{noSavedProjects ? 'No saved projects yet.' : 'No matching projects found.'}</p>
               <button
                 className="project-action"
                 type="button"
@@ -486,7 +488,7 @@ export default function App() {
                   clearSearch('all');
                 }}
               >
-                {noSavedProjects ? 'Xem tất cả dự án' : 'Xóa bộ lọc'}
+                {noSavedProjects ? 'Show all projects' : 'Reset filters'}
               </button>
             </div>
           )}
@@ -498,17 +500,17 @@ export default function App() {
       <footer className="site-footer no-print">
         <div className="shell footer-inner">
           <div className="footer-brand-group">
-            <a className="site-brand" href="#home">Nguyễn Trọng Phát</a>
-            <p>© 2026 · Vật lý Kỹ thuật HCMUS · Portfolio cá nhân</p>
+            <a className="site-brand" href="#home">{profile.name}</a>
+            <p>© 2026 · Engineering Physics, HCMUS</p>
           </div>
-          <nav className="footer-links" aria-label="Liên kết chân trang">
-            <a href="#about">Giới thiệu</a>
-            <a href="#projects">Dự án</a>
-            <a href="#lab">Mô phỏng</a>
+          <nav className="footer-links" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#lab">Lab</a>
             <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="back-to-top" href="#home">
-              Lên đầu trang
+              Back to top
               <ArrowUpIcon size={15} />
             </a>
           </nav>

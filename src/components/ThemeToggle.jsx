@@ -34,9 +34,9 @@ export default function ThemeToggle() {
       className="theme-toggle"
       type="button"
       aria-pressed={dark}
-      aria-label={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={toggleTheme}
-      title={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+      title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
       {dark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
     </button>

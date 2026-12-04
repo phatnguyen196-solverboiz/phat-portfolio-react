@@ -4,7 +4,7 @@ import SaveProjectButton from './SaveProjectButton.jsx';
 
 export function ProjectTags({ tags }) {
   return (
-    <ul className="tag-list" aria-label="Công nghệ">
+    <ul className="tag-list" aria-label="Technologies">
       {tags.map((tag) => (
         <li className="tag" key={tag}>{tagLabels[tag] ?? tag}</li>
       ))}
@@ -19,7 +19,7 @@ export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
         type="button"
         className="project-image-trigger"
         onClick={(event) => onOpen(project, event.currentTarget)}
-        aria-label={`Mở chi tiết dự án ${project.title}`}
+        aria-label={`Open project details: ${project.title}`}
         aria-haspopup="dialog"
       >
         <div className="project-image-wrap">
@@ -31,7 +31,7 @@ export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
             height="540"
             loading="lazy"
           />
-          {project.featured && <span className="project-featured-badge">Nổi bật</span>}
+          {project.featured && <span className="project-featured-badge">Featured</span>}
         </div>
       </button>
 
@@ -57,10 +57,10 @@ export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
             className="project-action"
             type="button"
             onClick={(event) => onOpen(project, event.currentTarget)}
-            aria-label={`Xem chi tiết: ${project.title}`}
+            aria-label={`View details: ${project.title}`}
             aria-haspopup="dialog"
           >
-            Xem chi tiết
+            View details
             <ArrowRightIcon size={15} />
           </button>
           <SaveProjectButton project={project} saved={saved} onToggle={onToggleSaved} />

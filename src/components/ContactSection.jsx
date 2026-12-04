@@ -23,7 +23,7 @@ function getVietnamClock() {
     hour12: false,
   }).format(now);
 
-  const dateStr = new Intl.DateTimeFormat('vi-VN', {
+  const dateStr = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Ho_Chi_Minh',
     weekday: 'short',
     day: 'numeric',
@@ -52,7 +52,7 @@ export default function ContactSection() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    topic: 'Cơ hội Thực tập / Fresher',
+    topic: 'Internship / Fresher Role',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -96,24 +96,24 @@ export default function ContactSection() {
   }
 
   const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    `[${form.topic}] Từ ${form.name || 'Portfolio'}`,
+    `[${form.topic}] From ${form.name || 'Portfolio'}`,
   )}&body=${encodeURIComponent(
-    `Họ tên: ${form.name}\nEmail: ${form.email}\n\nNội dung:\n${form.message}`,
+    `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`,
   )}`;
 
   return (
     <section className="section shell" aria-labelledby="contact-heading" id="contact">
       <div className="section-heading section-heading-row">
         <div>
-          <span className="section-eyebrow">Kết nối & Trao đổi</span>
-          <h2 id="contact-heading">Liên hệ</h2>
+          <span className="section-eyebrow">Get in Touch</span>
+          <h2 id="contact-heading">Contact</h2>
           <p>
-            Sẵn sàng trao đổi về cơ hội Thực tập / Fresher, dự án AI ứng dụng, hệ thống nhúng ESP32 hoặc phát triển web.
+            Open to AI Engineer Intern / Fresher roles, applied LLM & data engineering, ESP32 embedded systems, and web projects.
           </p>
         </div>
         <button className="button button-secondary no-print" type="button" onClick={copyPageUrl}>
           {copiedUrl ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-          {copiedUrl ? 'Đã sao chép link trang' : 'Sao chép link trang'}
+          {copiedUrl ? 'Link copied' : 'Copy page link'}
         </button>
       </div>
 
@@ -122,7 +122,7 @@ export default function ContactSection() {
           <div className="presence-card">
             <div className="presence-head">
               <div>
-                <span className="presence-label">Trạng thái hiện tại</span>
+                <span className="presence-label">Current Presence</span>
                 <div className="presence-location">
                   <MapPinIcon size={15} />
                   <span>{profile.location}</span>
@@ -130,7 +130,7 @@ export default function ContactSection() {
               </div>
               <span className={`presence-badge ${clock.isWorkingHours ? 'is-online' : 'is-away'}`}>
                 <span className="status-dot" aria-hidden="true" />
-                {clock.isWorkingHours ? 'Đang trong giờ làm việc' : 'Ngoài giờ · Phản hồi sáng mai'}
+                {clock.isWorkingHours ? 'Online · Active hours' : 'Offline · Replies tomorrow'}
               </span>
             </div>
 
@@ -138,13 +138,13 @@ export default function ContactSection() {
               <ClockIcon size={18} />
               <div>
                 <strong className="clock-time">{clock.timeStr}</strong>
-                <span className="clock-meta">{clock.dateStr} · GMT+7 (Giờ Việt Nam)</span>
+                <span className="clock-meta">{clock.dateStr} · GMT+7 (Vietnam Time)</span>
               </div>
             </div>
           </div>
 
           <div className="channels-card">
-            <span className="presence-label">Kênh liên hệ trực tiếp</span>
+            <span className="presence-label">Direct Channels</span>
             <div className="channel-list">
               <div className="channel-row">
                 <div className="channel-info">
@@ -159,7 +159,7 @@ export default function ContactSection() {
                   onClick={copyEmail}
                 >
                   {copiedEmail ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-                  {copiedEmail ? 'Đã chép' : 'Sao chép'}
+                  {copiedEmail ? 'Copied' : 'Copy'}
                 </button>
               </div>
 
@@ -171,7 +171,7 @@ export default function ContactSection() {
                   </a>
                 </div>
                 <a href={`tel:${profile.phoneRaw}`} className="button button-secondary channel-action">
-                  Gọi ngay
+                  Call
                 </a>
               </div>
 
@@ -199,7 +199,7 @@ export default function ContactSection() {
                 <span className="channel-info">
                   <LinkedinIcon size={17} />
                   <span>
-                    <strong>LinkedIn</strong> · Nguyễn Trọng Phát
+                    <strong>LinkedIn</strong> · Nguyen Trong Phat
                   </span>
                 </span>
                 <ExternalLinkIcon size={15} />
@@ -214,15 +214,15 @@ export default function ContactSection() {
               <div className="inquiry-success-icon">
                 <CheckIcon size={24} />
               </div>
-              <h3>Đã chuẩn bị nội dung tin nhắn!</h3>
+              <h3>Draft ready</h3>
               <p>
-                Cảm ơn <strong>{form.name || 'bạn'}</strong>. Bấm nút bên dưới để mở ứng dụng email và gửi trực tiếp tới{' '}
+                Thanks, <strong>{form.name || 'there'}</strong>. Click below to open your email client and send directly to{' '}
                 <span className="lab-mono">{profile.email}</span>.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={mailtoHref}>
                   <MailIcon size={16} />
-                  Mở trong ứng dụng Mail
+                  Open in Mail App
                   <ExternalLinkIcon size={14} />
                 </a>
                 <button
@@ -230,40 +230,40 @@ export default function ContactSection() {
                   className="button button-secondary"
                   onClick={() => {
                     setSubmitted(false);
-                    setForm({ name: '', email: '', topic: 'Cơ hội Thực tập / Fresher', message: '' });
+                    setForm({ name: '', email: '', topic: 'Internship / Fresher Role', message: '' });
                   }}
                 >
-                  Soạn tin nhắn khác
+                  Write another
                 </button>
               </div>
             </div>
           ) : (
             <form className="inquiry-form" onSubmit={handleSubmit}>
               <div className="inquiry-head">
-                <h3>Gửi lời nhắn nhanh</h3>
-                <p>Điền thông tin để soạn nhanh email trao đổi công việc, dự án hoặc R&D.</p>
+                <h3>Send a Message</h3>
+                <p>Fill out the details below to draft a direct inquiry email.</p>
               </div>
 
               <div className="inquiry-pair">
                 <label className="inquiry-field">
-                  <span>Tên của bạn *</span>
+                  <span>Your name *</span>
                   <input
                     type="text"
                     name="name"
                     required
-                    placeholder="Ví dụ: Minh Anh"
+                    placeholder="e.g. Alex Nguyen"
                     value={form.name}
                     onChange={handleChange}
                   />
                 </label>
 
                 <label className="inquiry-field">
-                  <span>Email liên hệ *</span>
+                  <span>Email *</span>
                   <input
                     type="email"
                     name="email"
                     required
-                    placeholder="ban@congty.vn"
+                    placeholder="you@company.com"
                     value={form.email}
                     onChange={handleChange}
                   />
@@ -271,33 +271,31 @@ export default function ContactSection() {
               </div>
 
               <label className="inquiry-field">
-                <span>Chủ đề</span>
+                <span>Topic</span>
                 <select name="topic" value={form.topic} onChange={handleChange}>
-                  <option value="Cơ hội Thực tập / Fresher">Cơ hội Thực tập / Fresher</option>
-                  <option value="Hợp tác dự án AI / Web">Hợp tác dự án AI / Web</option>
-                  <option value="Trao đổi kỹ thuật Nhúng ESP32 / Mô phỏng">
-                    Trao đổi kỹ thuật Nhúng ESP32 / Mô phỏng
-                  </option>
-                  <option value="Trao đổi khác">Trao đổi khác</option>
+                  <option value="Internship / Fresher Role">Internship / Fresher Role</option>
+                  <option value="AI / Web Collaboration">AI / Web Collaboration</option>
+                  <option value="Embedded ESP32 / Simulation">Embedded ESP32 / Simulation</option>
+                  <option value="General Inquiry">General Inquiry</option>
                 </select>
               </label>
 
               <label className="inquiry-field">
-                <span>Nội dung *</span>
+                <span>Message *</span>
                 <textarea
                   name="message"
                   rows={4}
                   required
-                  placeholder="Chia sẻ ngắn gọn về vị trí, dự án hoặc điều bạn muốn trao đổi..."
+                  placeholder="Share a short note about the role, project, or timeline..."
                   value={form.message}
                   onChange={handleChange}
                 />
               </label>
 
               <div className="inquiry-footer">
-                <span className="inquiry-hint">Chuyển trực tiếp qua {profile.email}</span>
+                <span className="inquiry-hint">Dispatches via {profile.email}</span>
                 <button type="submit" className="button button-primary">
-                  Tạo email gửi ngay
+                  Draft Email
                   <SendIcon size={15} />
                 </button>
               </div>

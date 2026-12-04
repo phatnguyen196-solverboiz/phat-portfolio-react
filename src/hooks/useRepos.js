@@ -80,16 +80,18 @@ async function fetchRepos(username, signal) {
       headers: { Accept: 'application/vnd.github+json' },
     });
     if (response.status === 403 || response.status === 429) {
-      throw new RepoRequestError('GitHub tạm giới hạn số lượt truy cập. Bạn có thể thử lại sau.', {
+      throw new RepoRequestError('GitHub rate limit reached. Please retry shortly.', {
         retryAt: rateLimitEnds(response),
       });
     }
     if (!response.ok) {
-      throw new RepoRequestError('Hiện chưa tải được danh sách từ GitHub.', { retryable: response.status >= 500 });
+      throw new RepoRequestError('Unable to load repositories from GitHub right now.', {
+        retryable: response.status >= 500,
+      });
     }
 
     const repos = await response.json();
-    if (!Array.isArray(repos)) throw new RepoRequestError('Danh sách GitHub đang tạm thời không khả dụng.');
+    if (!Array.isArray(repos)) throw new RepoRequestError('GitHub repository list is temporarily unavailable.');
 
     return repos
       .filter((repo) => isRepo(repo) && !repo.private && !repo.fork && !repo.archived)
@@ -115,12 +117,12 @@ async function fetchRepos(username, signal) {
 function repoError(error) {
   if (error instanceof RepoRequestError) return error;
   if (error?.name === 'TimeoutError') {
-    return new RepoRequestError('GitHub phản hồi quá chậm. Bạn có thể thử lại.', { retryable: true });
+    return new RepoRequestError('GitHub took too long to respond. Please retry.', { retryable: true });
   }
   if (error instanceof TypeError) {
-    return new RepoRequestError('Kết nối tới GitHub bị gián đoạn.', { retryable: true });
+    return new RepoRequestError('Connection to GitHub was interrupted.', { retryable: true });
   }
-  return new RepoRequestError('Danh sách GitHub đang tạm thời không khả dụng.');
+  return new RepoRequestError('GitHub repository list is temporarily unavailable.');
 }
 
 export function useRepos(username) {

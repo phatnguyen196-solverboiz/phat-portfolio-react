@@ -38,55 +38,55 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
     const navItems = [
       {
         id: 'nav-about',
-        group: 'Điều hướng',
-        label: 'Giới thiệu & CV HCMUS',
+        group: 'Navigation',
+        label: 'About & Resume (HCMUS)',
         hint: '#about',
-        keywords: 'gioi thieu about cv hoc van hcmus ky nang',
+        keywords: 'about cv resume hcmus skills credentials toeic gpa',
         icon: GraduationCapIcon,
         run: () => scrollToSection('about'),
       },
       {
         id: 'nav-projects',
-        group: 'Điều hướng',
-        label: 'Danh sách Dự án',
+        group: 'Navigation',
+        label: 'Projects Catalog',
         hint: '#projects',
-        keywords: 'du an projects san pham',
+        keywords: 'projects catalog work',
         icon: CodeIcon,
         run: () => scrollToSection('projects'),
       },
       {
         id: 'nav-lab',
-        group: 'Điều hướng',
-        label: 'Phòng lab Con lắc đơn',
+        group: 'Navigation',
+        label: 'Simple Pendulum Lab',
         hint: '#lab',
-        keywords: 'mo phong vat ly lab con lac pendulum',
+        keywords: 'physics simulation lab pendulum',
         icon: SparklesIcon,
         run: () => scrollToSection('lab'),
       },
       {
         id: 'nav-github',
-        group: 'Điều hướng',
-        label: 'Kho mã nguồn GitHub',
+        group: 'Navigation',
+        label: 'GitHub Repositories',
         hint: '#github',
-        keywords: 'github repos ma nguon',
+        keywords: 'github repos open source',
         icon: GithubIcon,
         run: () => scrollToSection('github'),
       },
       {
         id: 'nav-contact',
-        group: 'Điều hướng',
-        label: 'Liên hệ & Đồng hồ GMT+7',
+        group: 'Navigation',
+        label: 'Contact & GMT+7 Clock',
         hint: '#contact',
-        keywords: 'lien he contact email sdt dien thoai',
+        keywords: 'contact email phone clock',
         icon: ExternalLinkIcon,
         run: () => scrollToSection('contact'),
       },
       {
         id: 'nav-top',
-        group: 'Điều hướng',
-        label: 'Cuộn lên đầu trang',
+        group: 'Navigation',
+        label: 'Back to Top',
         hint: '↑',
-        keywords: 'dau trang top scroll',
+        keywords: 'top scroll home',
         icon: ArrowUpIcon,
         run: () => {
           onClose();
@@ -97,7 +97,7 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
 
     const projectItems = projects.map((project) => ({
       id: `project-${project.slug}`,
-      group: 'Dự án tiêu biểu',
+      group: 'Featured Projects',
       label: project.title,
       hint: project.category,
       keywords: `${project.title} ${project.category} ${project.description} ${project.tags.join(' ')}`,
@@ -110,11 +110,28 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
 
     const actionItems = [
       {
+        id: 'act-download-cv',
+        group: 'Quick Actions',
+        label: 'Download AI Engineer CV (PDF)',
+        hint: 'PDF',
+        keywords: 'download cv ai engineer pdf resume',
+        icon: DownloadIcon,
+        run: () => {
+          onClose();
+          const link = document.createElement('a');
+          link.href = profile.cvUrl;
+          link.download = profile.cvFileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        },
+      },
+      {
         id: 'act-copy-email',
-        group: 'Thao tác nhanh',
-        label: copiedEmail ? 'Đã sao chép Email!' : `Sao chép Email (${profile.email})`,
+        group: 'Quick Actions',
+        label: copiedEmail ? 'Email Copied!' : `Copy Email (${profile.email})`,
         hint: 'Copy',
-        keywords: 'sao chep copy email mail phatnguyen1962005',
+        keywords: 'copy email mail phatnguyen1962005',
         icon: copiedEmail ? CheckIcon : CopyIcon,
         run: async () => {
           try {
@@ -131,10 +148,10 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
       },
       {
         id: 'act-theme',
-        group: 'Thao tác nhanh',
-        label: 'Đổi giao diện Sáng / Tối',
+        group: 'Quick Actions',
+        label: 'Toggle Light / Dark Theme',
         hint: 'Theme',
-        keywords: 'theme sang toi dark light giao dien',
+        keywords: 'theme dark light toggle mode',
         icon: MoonIcon,
         run: () => {
           onToggleTheme();
@@ -142,28 +159,11 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
         },
       },
       {
-        id: 'act-download-cv',
-        group: 'Thao tác nhanh',
-        label: 'Tải CV AI Engineer (PDF)',
-        hint: 'PDF',
-        keywords: 'tai download cv ai engineer pdf ho so',
-        icon: DownloadIcon,
-        run: () => {
-          onClose();
-          const link = document.createElement('a');
-          link.href = profile.cvUrl;
-          link.download = profile.cvFileName;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        },
-      },
-      {
         id: 'act-print',
-        group: 'Thao tác nhanh',
-        label: 'In / Xuất CV (PDF)',
+        group: 'Quick Actions',
+        label: 'Print / Export CV (PDF)',
         hint: 'Ctrl+P',
-        keywords: 'in print pdf cv ho so',
+        keywords: 'print pdf cv resume',
         icon: PrinterIcon,
         run: () => {
           onClose();
@@ -172,8 +172,8 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
       },
       {
         id: 'act-github',
-        group: 'Hồ sơ ngoài',
-        label: `Mở GitHub (@${profile.username})`,
+        group: 'Profiles',
+        label: `Open GitHub (@${profile.username})`,
         hint: '↗',
         keywords: 'github profile repo',
         icon: GithubIcon,
@@ -184,10 +184,10 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
       },
       {
         id: 'act-linkedin',
-        group: 'Hồ sơ ngoài',
-        label: 'Mở LinkedIn (Nguyễn Trọng Phát)',
+        group: 'Profiles',
+        label: 'Open LinkedIn (Nguyen Trong Phat)',
         hint: '↗',
-        keywords: 'linkedin mang xa hoi profile',
+        keywords: 'linkedin profile social',
         icon: LinkedinIcon,
         run: () => {
           onClose();
@@ -272,7 +272,7 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
         className="cmd-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Bảng lệnh nhanh"
+        aria-label="Command palette"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="cmd-input-wrap">
@@ -281,17 +281,17 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
             ref={inputRef}
             type="text"
             className="cmd-input"
-            placeholder="Tìm nhanh mục, dự án hoặc thao tác (ví dụ: ESP32, Email, CV)..."
+            placeholder="Search sections, projects, or actions (e.g. ESP32, Email, CV)..."
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Tìm kiếm trong bảng lệnh"
+            aria-label="Search command palette"
           />
           <kbd className="cmd-kbd">ESC</kbd>
         </div>
 
-        <div className="cmd-list" role="listbox" aria-label="Danh sách lệnh">
+        <div className="cmd-list" role="listbox" aria-label="Command results">
           {grouped.length === 0 ? (
-            <p className="cmd-empty">Không tìm thấy mục nào khớp với từ khóa.</p>
+            <p className="cmd-empty">No matching commands found.</p>
           ) : (
             grouped.map(([groupName, groupItems]) => (
               <div className="cmd-group" key={groupName}>

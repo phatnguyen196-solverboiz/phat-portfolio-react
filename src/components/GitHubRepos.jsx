@@ -17,7 +17,7 @@ function formatDate(dateString) {
   if (!dateString) return null;
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat('vi-VN', { month: 'short', year: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(date);
 }
 
 export default function GitHubRepos({ username, githubUrl }) {
@@ -27,9 +27,9 @@ export default function GitHubRepos({ username, githubUrl }) {
     <section className="section shell" aria-labelledby="github-heading" id="github">
       <div className="section-heading section-heading-row">
         <div>
-          <span className="section-eyebrow">Mã nguồn mở</span>
-          <h2 id="github-heading">Kho mã nguồn GitHub</h2>
-          <p>Các dự án công khai mới cập nhật gần đây trên tài khoản GitHub.</p>
+          <span className="section-eyebrow">Open Source</span>
+          <h2 id="github-heading">GitHub Repositories</h2>
+          <p>Recently updated public repositories from GitHub.</p>
         </div>
         <a
           className="button button-secondary"
@@ -45,7 +45,7 @@ export default function GitHubRepos({ username, githubUrl }) {
 
       <div aria-live="polite" aria-busy={isLoading}>
         {isLoading && repos.length === 0 && (
-          <ul className="repo-grid" aria-label="Đang tải kho mã nguồn từ GitHub">
+          <ul className="repo-grid" aria-label="Loading repositories from GitHub">
             {Array.from({ length: 6 }, (_, index) => (
               <li className="repo-card repo-skeleton" key={index} aria-hidden="true">
                 <div className="skeleton-line skeleton-title" />
@@ -65,14 +65,14 @@ export default function GitHubRepos({ username, githubUrl }) {
               onClick={retry}
               disabled={!canRetry}
             >
-              Thử lại
+              Retry
             </button>
           </div>
         )}
 
-        {isStale && <p className="repo-stale-note">Danh sách được lưu từ lần tải trước.</p>}
+        {isStale && <p className="repo-stale-note">Showing cached repositories from the last fetch.</p>}
         {!isLoading && (!error || isStale) && repos.length === 0 && (
-          <p>Chưa có kho mã nguồn công khai để hiển thị.</p>
+          <p>No public repositories available to display.</p>
         )}
 
         {repos.length > 0 && (
@@ -90,7 +90,7 @@ export default function GitHubRepos({ username, githubUrl }) {
                       </a>
                     </h3>
                   </div>
-                  <p>{repo.description || 'Kho mã nguồn thực hành và thử nghiệm kỹ thuật.'}</p>
+                  <p>{repo.description || 'Applied engineering and experimentation repository.'}</p>
                   <div className="repo-meta">
                     {repo.language && (
                       <span className="repo-lang">
@@ -98,11 +98,11 @@ export default function GitHubRepos({ username, githubUrl }) {
                         {repo.language}
                       </span>
                     )}
-                    <span className="repo-stat" aria-label={`${repo.stargazers_count ?? 0} sao`}>
+                    <span className="repo-stat" aria-label={`${repo.stargazers_count ?? 0} stars`}>
                       <StarIcon size={14} />
                       {repo.stargazers_count ?? 0}
                     </span>
-                    <span className="repo-stat" aria-label={`${repo.forks_count ?? 0} nhánh`}>
+                    <span className="repo-stat" aria-label={`${repo.forks_count ?? 0} forks`}>
                       <ForkIcon size={14} />
                       {repo.forks_count ?? 0}
                     </span>

@@ -3,11 +3,11 @@ import { CommandIcon } from './Icons.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const navLinks = [
-  { id: 'about', label: 'Giới thiệu' },
-  { id: 'projects', label: 'Dự án' },
-  { id: 'lab', label: 'Mô phỏng' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'lab', label: 'Lab' },
   { id: 'github', label: 'GitHub' },
-  { id: 'contact', label: 'Liên hệ' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export default function SiteHeader({ onOpenCommand }) {
@@ -64,9 +64,9 @@ export default function SiteHeader({ onOpenCommand }) {
       <div className="shell nav-inner">
         <a className="site-brand" href="#home">
           <span className="brand-dot" aria-hidden="true" />
-          Nguyễn Trọng Phát
+          Nguyen Trong Phat
         </a>
-        <nav className="site-nav" aria-label="Điều hướng chính">
+        <nav className="site-nav" aria-label="Main navigation">
           {navLinks.map(({ id, label }) => {
             const isActive = activeId === id;
             return (
@@ -86,8 +86,8 @@ export default function SiteHeader({ onOpenCommand }) {
             type="button"
             className="cmd-trigger"
             onClick={onOpenCommand}
-            aria-label="Mở bảng lệnh nhanh (Ctrl+K)"
-            title="Bảng lệnh nhanh (Ctrl+K)"
+            aria-label="Open command palette (Ctrl+K)"
+            title="Command palette (Ctrl+K)"
           >
             <CommandIcon size={14} />
             <span>K</span>

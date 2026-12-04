@@ -2,14 +2,14 @@ import { tagLabels } from '../data/content.js';
 
 export default function TagFilter({ tags, activeTag, onChange }) {
   return (
-    <div className="filter-bar" aria-label="Công nghệ dự án" role="group">
+    <div className="filter-bar" aria-label="Filter projects by technology" role="group">
       <button
         className="filter-chip"
         type="button"
         aria-pressed={activeTag === 'all'}
         onClick={() => onChange('all')}
       >
-        Tất cả
+        All
       </button>
       {tags.map((tag) => (
         <button
