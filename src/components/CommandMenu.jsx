@@ -4,6 +4,7 @@ import {
   CheckIcon,
   CodeIcon,
   CopyIcon,
+  DownloadIcon,
   ExternalLinkIcon,
   GithubIcon,
   GraduationCapIcon,
@@ -138,6 +139,23 @@ export default function CommandMenu({ open, onClose, onOpenProject, onToggleThem
         run: () => {
           onToggleTheme();
           onClose();
+        },
+      },
+      {
+        id: 'act-download-cv',
+        group: 'Thao tác nhanh',
+        label: 'Tải CV AI Engineer (PDF)',
+        hint: 'PDF',
+        keywords: 'tai download cv ai engineer pdf ho so',
+        icon: DownloadIcon,
+        run: () => {
+          onClose();
+          const link = document.createElement('a');
+          link.href = profile.cvUrl;
+          link.download = profile.cvFileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
         },
       },
       {

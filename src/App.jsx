@@ -11,6 +11,7 @@ import {
   CodeIcon,
   CopyIcon,
   CpuIcon,
+  DownloadIcon,
   GithubIcon,
   GraduationCapIcon,
   PrinterIcon,
@@ -113,6 +114,14 @@ function Hero() {
           </a>
           <a
             className="button button-secondary"
+            href={profile.cvUrl}
+            download={profile.cvFileName}
+          >
+            <DownloadIcon size={16} />
+            Tải CV AI Engineer
+          </a>
+          <a
+            className="button button-secondary"
             href={profile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -163,14 +172,24 @@ function About({ onFilter }) {
           <h2 id="about-heading">Giới thiệu & Năng lực</h2>
           <p>{profile.bio}</p>
         </div>
-        <button
-          type="button"
-          className="button button-secondary no-print"
-          onClick={() => window.print()}
-        >
-          <PrinterIcon size={16} />
-          In / Xuất CV (PDF)
-        </button>
+        <div className="hero-actions no-print" style={{ marginTop: 0 }}>
+          <a
+            className="button button-primary"
+            href={profile.cvUrl}
+            download={profile.cvFileName}
+          >
+            <DownloadIcon size={16} />
+            Tải CV AI Engineer
+          </a>
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={() => window.print()}
+          >
+            <PrinterIcon size={16} />
+            In / Xuất CV (PDF)
+          </button>
+        </div>
       </div>
 
       <div className="cv-summary-card">

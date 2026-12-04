@@ -7,6 +7,9 @@ export const profile = {
   cohort: '2023 – 2027',
   major: 'Vật lý Kỹ thuật · Vật lý Tin học, Tính toán & Mô phỏng',
   gpa: '3.08 / 4.0',
+  english: 'TOEIC L&R 685 · S&W 250',
+  cvUrl: '/cv-ai-engineer-nguyen-trong-phat.pdf',
+  cvFileName: 'CV-Nguyen-Trong-Phat-AI-Engineer.pdf',
   location: 'TP. Hồ Chí Minh, Việt Nam',
   email: 'phatnguyen1962005@gmail.com',
   phone: '+84 797 190 605',
@@ -19,8 +22,8 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/tr%E1%BB%8Dng-ph%C3%A1t-nguy%E1%BB%85n-6714412bb/',
   highlights: [
     { value: '3.08 / 4.0', label: 'GPA · Vật lý Kỹ thuật HCMUS' },
+    { value: '685 LR · 250 SW', label: 'Chứng chỉ tiếng Anh TOEIC' },
     { value: '20', label: 'Kho mã nguồn công khai GitHub' },
-    { value: '4 mảng', label: 'AI · Dữ liệu · ESP32 · Web' },
   ],
 };
 
@@ -28,6 +31,7 @@ export const cvRows = [
   { label: 'Trường đại học', value: 'ĐH Khoa học Tự nhiên, ĐHQG-HCM (HCMUS) · 2023 – 2027' },
   { label: 'Chuyên ngành', value: 'Vật lý Kỹ thuật · Vật lý Tin học, Tính toán & Mô phỏng' },
   { label: 'Điểm tích lũy', value: '3.08 / 4.0', highlight: true },
+  { label: 'Chứng chỉ tiếng Anh', value: 'TOEIC L&R 685 · S&W 250', highlight: true },
   { label: 'Khu vực', value: 'TP. Hồ Chí Minh, Việt Nam (Linh hoạt On-site, Hybrid, Remote)' },
   { label: 'Vị trí hướng tới', value: 'Mô phỏng Tính toán · AI ứng dụng · Nhúng ESP32 / IoT · Phát triển Web' },
 ];
