@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MoonIcon, SunIcon } from './Icons.jsx';
 
 const storageKey = 'phat-portfolio-theme';
 
@@ -25,11 +26,11 @@ export default function ThemeToggle() {
       className="theme-toggle"
       type="button"
       aria-pressed={dark}
-      aria-label="Giao diện tối"
+      aria-label={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
       onClick={toggleTheme}
       title={dark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
     >
-      <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+      {dark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
     </button>
   );
 }

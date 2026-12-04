@@ -14,14 +14,17 @@ class RepoRequestError extends Error {
 }
 
 function cacheKey(username) {
-  return `portfolio:github-repos:v1:${username.toLowerCase()}`;
+  return `portfolio:github-repos:v2:${username.toLowerCase()}`;
 }
 
 function isRepo(value) {
   return value && typeof value.id === 'number' && typeof value.name === 'string' &&
     typeof value.html_url === 'string' && value.html_url.startsWith('https://github.com/') &&
     (value.description == null || typeof value.description === 'string') &&
-    (value.language == null || typeof value.language === 'string');
+    (value.language == null || typeof value.language === 'string') &&
+    (value.stargazers_count == null || typeof value.stargazers_count === 'number') &&
+    (value.forks_count == null || typeof value.forks_count === 'number') &&
+    (value.pushed_at == null || typeof value.pushed_at === 'string');
 }
 
 function readCache(username) {
@@ -90,8 +93,17 @@ async function fetchRepos(username, signal) {
 
     return repos
       .filter((repo) => isRepo(repo) && !repo.private && !repo.fork && !repo.archived)
-      .slice(0, 4)
-      .map(({ id, name, description, language, html_url }) => ({ id, name, description, language, html_url }));
+      .slice(0, 6)
+      .map(({ id, name, description, language, html_url, stargazers_count, forks_count, pushed_at }) => ({
+        id,
+        name,
+        description,
+        language,
+        html_url,
+        stargazers_count: stargazers_count ?? 0,
+        forks_count: forks_count ?? 0,
+        pushed_at: pushed_at ?? null,
+      }));
   } catch (error) {
     throw attempt.signal.aborted ? attempt.signal.reason : error;
   } finally {

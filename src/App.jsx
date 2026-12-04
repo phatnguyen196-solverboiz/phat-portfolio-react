@@ -1,14 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
 import GitHubRepos from './components/GitHubRepos.jsx';
+import {
+  ArrowRightIcon,
+  ArrowUpIcon,
+  ChartIcon,
+  CheckIcon,
+  CloseIcon,
+  CodeIcon,
+  CopyIcon,
+  CpuIcon,
+  ExternalLinkIcon,
+  GithubIcon,
+  LinkedinIcon,
+  SearchIcon,
+  SparklesIcon,
+} from './components/Icons.jsx';
+import PhysicsLab from './components/PhysicsLab.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import TagFilter from './components/TagFilter.jsx';
-import { profile, projects, skills, tagLabels } from './data/content.js';
+import { journey, profile, projects, skills, tagLabels } from './data/content.js';
 import { toggleSavedProject, useSavedProjects } from './hooks/useSavedProjects.js';
 
 const tags = [...new Set(projects.flatMap((project) => project.tags))];
 const featuredFirst = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
+
+const skillIcons = {
+  code: CodeIcon,
+  chart: ChartIcon,
+  cpu: CpuIcon,
+};
 
 function readFilters() {
   const params = new URLSearchParams(window.location.search);
@@ -54,25 +76,61 @@ function matchProjects({ tag, query }) {
 }
 
 function Hero() {
+  const nameParts = profile.name.split(' ');
+  const lastWord = nameParts.pop();
+  const leadWords = nameParts.join(' ');
+
   return (
     <section className="hero shell" id="home" aria-labelledby="home-heading">
       <div className="hero-content">
-        <h1 id="home-heading">{profile.name}</h1>
+        <p className="hero-status">
+          <span className="status-dot" aria-hidden="true" />
+          {profile.status}
+        </p>
+        <h1 id="home-heading">
+          {leadWords} <span>{lastWord}</span>
+        </h1>
         <p className="hero-role">{profile.headline}</p>
         <p className="hero-intro">{profile.intro}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#projects">Xem dự án</a>
-          <a className="button button-secondary" href="#contact">Liên hệ</a>
+          <a className="button button-primary" href="#projects">
+            Xem dự án
+            <ArrowRightIcon size={16} />
+          </a>
+          <a
+            className="button button-secondary"
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GithubIcon size={17} />
+            GitHub
+          </a>
         </div>
+        <dl className="hero-highlights">
+          {profile.highlights.map(({ value, label }) => (
+            <div className="highlight-item" key={label}>
+              <dt>{value}</dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <div className="hero-media">
-        <img
-          src="/images/hero.webp"
-          alt=""
-          width="1000"
-          height="1000"
-          fetchPriority="high"
-        />
+      <div className="hero-visual">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-media">
+          <img
+            src="/images/hero.webp"
+            alt="Góc làm việc lập trình với laptop và sổ ghi chú biểu đồ vật lý"
+            width="1000"
+            height="1000"
+            fetchPriority="high"
+          />
+        </div>
+        <div className="hero-floating-badge">
+          <SparklesIcon size={15} />
+          <span>AI · Dữ liệu · ESP32 · Web</span>
+        </div>
       </div>
     </section>
   );
@@ -82,42 +140,124 @@ function About({ onFilter }) {
   return (
     <section className="section shell" aria-labelledby="about-heading" id="about">
       <div className="section-heading">
-        <h2 id="about-heading">Giới thiệu</h2>
+        <span className="section-eyebrow">Tổng quan</span>
+        <h2 id="about-heading">Giới thiệu & Kỹ năng</h2>
         <p>{profile.bio}</p>
       </div>
+
       <div className="skills-grid">
-        {skills.map(({ title, description, tags: skillTags }) => (
-          <article className="skill-card" key={title}>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <ul className="tag-list" aria-label={`Xem dự án theo kỹ năng ${title}`}>
-              {skillTags.filter((tag) => tags.includes(tag)).map((tag) => (
-                <li key={tag}>
-                  <a className="tag" href={projectFilterUrl({ tag }).href} onClick={(event) => onFilter(event, tag)}>
-                    {tagLabels[tag] ?? tag}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {skills.map(({ title, icon, description, stack, tags: skillTags }) => {
+          const IconComponent = skillIcons[icon] ?? CodeIcon;
+          return (
+            <article className="skill-card" key={title}>
+              <div className="skill-card-head">
+                <span className="skill-icon" aria-hidden="true">
+                  <IconComponent size={20} />
+                </span>
+                <h3>{title}</h3>
+              </div>
+              <p>{description}</p>
+              {stack?.length > 0 && (
+                <ul className="skill-stack" aria-label={`Công cụ chính cho ${title}`}>
+                  {stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="skill-filter-links">
+                <span className="skill-filter-label">Dự án liên quan:</span>
+                <ul className="tag-list" aria-label={`Xem dự án theo kỹ năng ${title}`}>
+                  {skillTags.filter((tag) => tags.includes(tag)).map((tag) => (
+                    <li key={tag}>
+                      <a
+                        className="tag"
+                        href={projectFilterUrl({ tag }).href}
+                        onClick={(event) => onFilter(event, tag)}
+                      >
+                        {tagLabels[tag] ?? tag}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="journey-block">
+        <h3 className="journey-heading">Hành trình tiếp cận bài toán</h3>
+        <ol className="journey-grid">
+          {journey.map(({ period, title, detail }, index) => (
+            <li className="journey-card" key={period}>
+              <div className="journey-step">
+                <span className="journey-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="journey-period">{period}</span>
+              </div>
+              <h4>{title}</h4>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
 function Contact() {
+  const [copiedUrl, setCopiedUrl] = useState(false);
+
+  async function copyPortfolioUrl() {
+    const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+    try {
+      await navigator.clipboard.writeText(cleanUrl);
+      setCopiedUrl(true);
+      setTimeout(() => setCopiedUrl(false), 2500);
+    } catch {
+      setCopiedUrl(false);
+    }
+  }
+
   return (
     <section className="section shell" aria-labelledby="contact-heading" id="contact">
       <div className="contact-panel">
         <div>
+          <span className="section-eyebrow">Kết nối</span>
           <h2 id="contact-heading">Liên hệ</h2>
-          <p>Kết nối với mình hoặc xem thêm mã nguồn các dự án.</p>
+          <p>Kết nối với mình hoặc xem thêm mã nguồn các dự án đang thực hành.</p>
         </div>
         <div className="hero-actions">
-          <a className="button button-primary" href={profile.githubUrl}>GitHub của Phát</a>
-          {profile.linkedinUrl && <a className="button button-secondary" href={profile.linkedinUrl}>LinkedIn</a>}
-          {profile.email && <a className="button button-secondary" href={`mailto:${profile.email}`}>Gửi email</a>}
+          <a
+            className="button button-primary"
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GithubIcon size={17} />
+            GitHub của Phát
+            <ExternalLinkIcon size={15} />
+          </a>
+          {profile.linkedinUrl && (
+            <a
+              className="button button-secondary"
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LinkedinIcon size={17} />
+              LinkedIn
+              <ExternalLinkIcon size={15} />
+            </a>
+          )}
+          {profile.email && (
+            <a className="button button-secondary" href={`mailto:${profile.email}`}>
+              Gửi email
+            </a>
+          )}
+          <button className="button button-secondary" type="button" onClick={copyPortfolioUrl}>
+            {copiedUrl ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+            {copiedUrl ? 'Đã sao chép link' : 'Sao chép link trang'}
+          </button>
         </div>
       </div>
     </section>
@@ -229,22 +369,38 @@ export default function App() {
         <About onFilter={followSkillLink} />
         <section className="section shell" aria-labelledby="projects-heading" id="projects" tabIndex={-1}>
           <div className="section-heading">
+            <span className="section-eyebrow">Thực hành</span>
             <h2 id="projects-heading">Dự án</h2>
-            <p>Các chủ đề mình đã ghi lại trong quá trình học và thực hành.</p>
+            <p>Các dự án tiêu biểu về AI, dữ liệu, nhúng ESP32 và web đã công bố trên GitHub.</p>
           </div>
           <form className="project-search" role="search" onSubmit={submitSearch}>
-            <div>
+            <div className="search-field">
               <label htmlFor="project-query">Tìm dự án</label>
-              <input
-                id="project-query"
-                name="q"
-                type="search"
-                placeholder="Ví dụ, phổ quang học"
-                value={searchText}
-                onChange={(event) => setSearchText(event.target.value)}
-                maxLength={100}
-                ref={searchInput}
-              />
+              <div className="search-input-wrap">
+                <span className="search-icon" aria-hidden="true">
+                  <SearchIcon size={17} />
+                </span>
+                <input
+                  id="project-query"
+                  name="q"
+                  type="search"
+                  placeholder="Ví dụ: ESP32, SQL, LLM, tiếng Việt..."
+                  value={searchText}
+                  onChange={(event) => setSearchText(event.target.value)}
+                  maxLength={100}
+                  ref={searchInput}
+                />
+                {searchText && (
+                  <button
+                    type="button"
+                    className="search-clear-inline"
+                    aria-label="Xóa nội dung ô tìm kiếm"
+                    onClick={() => clearSearch()}
+                  >
+                    <CloseIcon size={15} />
+                  </button>
+                )}
+              </div>
             </div>
             <button className="button button-primary" type="submit">Tìm kiếm</button>
             {filters.query && (
@@ -289,14 +445,26 @@ export default function App() {
             </div>
           )}
         </section>
+        <PhysicsLab />
         <GitHubRepos username={profile.username} githubUrl={profile.githubUrl} />
         <Contact />
       </main>
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <a className="site-brand" href="#home">Phát<span aria-hidden="true">.</span></a>
-          <p>Portfolio cá nhân</p>
-          <a href={profile.githubUrl}>GitHub</a>
+          <div className="footer-brand-group">
+            <a className="site-brand" href="#home">Nguyễn Trọng Phát</a>
+            <p>© 2026 · Portfolio cá nhân</p>
+          </div>
+          <nav className="footer-links" aria-label="Liên kết chân trang">
+            <a href="#about">Giới thiệu</a>
+            <a href="#projects">Dự án</a>
+            <a href="#lab">Mô phỏng</a>
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="back-to-top" href="#home">
+              Lên đầu trang
+              <ArrowUpIcon size={15} />
+            </a>
+          </nav>
         </div>
       </footer>
       <ProjectDialog

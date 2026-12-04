@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { CheckIcon, CloseIcon, CopyIcon, ExternalLinkIcon } from './Icons.jsx';
 import { ProjectTags } from './ProjectCard.jsx';
 import SaveProjectButton from './SaveProjectButton.jsx';
 
@@ -29,7 +30,8 @@ function ProjectShare({ slug }) {
   return (
     <div className="dialog-share">
       <button className="button button-secondary" type="button" onClick={copyProjectLink}>
-        Sao chép liên kết
+        {sharedLink && !sharedLink.manual ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+        {sharedLink && !sharedLink.manual ? 'Đã sao chép' : 'Sao chép liên kết'}
       </button>
       <p className="dialog-share-status" role="status">
         {sharedLink && (sharedLink.manual
@@ -59,10 +61,17 @@ export default function ProjectDialog({ project, saved, onToggleSaved, onDismiss
     if (!project && modal.open) modal.close();
   }, [project]);
 
+  function handleBackdropClick(event) {
+    if (event.target === dialog.current) {
+      onDismiss();
+    }
+  }
+
   return (
     <dialog
       className="project-dialog"
       ref={dialog}
+      onClick={handleBackdropClick}
       onCancel={(event) => {
         event.preventDefault();
         onDismiss();
@@ -74,22 +83,63 @@ export default function ProjectDialog({ project, saved, onToggleSaved, onDismiss
         <div className="dialog-content">
           <div className="dialog-header">
             <div>
-              <span className="project-category">{project.category}</span>
+              <div className="project-meta">
+                <span className="project-category">{project.category}</span>
+                {project.year && <span className="project-year">{project.year}</span>}
+              </div>
               <h2 id="dialog-title">{project.title}</h2>
             </div>
-            <button className="button button-secondary" type="button" onClick={onDismiss}>Đóng</button>
+            <button
+              className="button button-secondary dialog-close"
+              type="button"
+              onClick={onDismiss}
+              aria-label="Đóng hộp thoại"
+            >
+              <CloseIcon size={16} />
+              Đóng
+            </button>
           </div>
-          <p>{project.description}</p>
+
+          <div className="dialog-hero">
+            <img src={project.image} alt={project.imageAlt} width="960" height="540" />
+          </div>
+
+          <p className="dialog-lead">{project.description}</p>
           <ProjectTags tags={project.tags} />
-          {project.sections.map(({ title, body }) => (
-            <section key={title}>
-              <h3>{title}</h3>
+
+          {project.highlights?.length > 0 && (
+            <div className="dialog-highlights">
+              <h3>Điểm nhấn chính</h3>
+              <ul>
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.sections.map(({ title, body }, index) => (
+            <section className="dialog-section" key={title}>
+              <h3>
+                <span className="dialog-step">{String(index + 1).padStart(2, '0')}</span>
+                {title}
+              </h3>
               <p>{body}</p>
             </section>
           ))}
+
           {project.link && (
-            <a className="project-action" href={project.link.url}>{project.link.label}</a>
+            <a
+              className="project-action dialog-external"
+              href={project.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.link.label}
+              <ExternalLinkIcon size={15} />
+            </a>
           )}
+
           <div className="dialog-actions">
             <SaveProjectButton project={project} saved={saved} onToggle={onToggleSaved} />
             <ProjectShare key={project.slug} slug={project.slug} />

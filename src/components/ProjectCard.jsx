@@ -1,4 +1,5 @@
 import { tagLabels } from '../data/content.js';
+import { ArrowRightIcon } from './Icons.jsx';
 import SaveProjectButton from './SaveProjectButton.jsx';
 
 export function ProjectTags({ tags }) {
@@ -14,17 +15,41 @@ export function ProjectTags({ tags }) {
 export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
   return (
     <article className="project-card">
-      <img
-        className="project-image"
-        src={project.image}
-        alt={project.imageAlt}
-        width="960"
-        height="540"
-        loading="lazy"
-      />
+      <button
+        type="button"
+        className="project-image-trigger"
+        onClick={(event) => onOpen(project, event.currentTarget)}
+        aria-label={`Mở chi tiết dự án ${project.title}`}
+        aria-haspopup="dialog"
+      >
+        <div className="project-image-wrap">
+          <img
+            className="project-image"
+            src={project.image}
+            alt={project.imageAlt}
+            width="960"
+            height="540"
+            loading="lazy"
+          />
+          {project.featured && <span className="project-featured-badge">Nổi bật</span>}
+        </div>
+      </button>
+
       <div className="project-body">
-        <span className="project-category">{project.category}</span>
-        <h3>{project.title}</h3>
+        <div className="project-meta">
+          <span className="project-category">{project.category}</span>
+          {project.year && <span className="project-year">{project.year}</span>}
+        </div>
+        <h3>
+          <button
+            type="button"
+            className="project-title-trigger"
+            onClick={(event) => onOpen(project, event.currentTarget)}
+            aria-haspopup="dialog"
+          >
+            {project.title}
+          </button>
+        </h3>
         <p>{project.description}</p>
         <ProjectTags tags={project.tags} />
         <div className="project-actions">
@@ -36,6 +61,7 @@ export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
             aria-haspopup="dialog"
           >
             Xem chi tiết
+            <ArrowRightIcon size={15} />
           </button>
           <SaveProjectButton project={project} saved={saved} onToggle={onToggleSaved} />
         </div>
