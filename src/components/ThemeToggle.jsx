@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MoonIcon, SunIcon } from './Icons.jsx';
 
 const storageKey = 'phat-portfolio-theme';
@@ -7,6 +7,14 @@ export default function ThemeToggle() {
   const [dark, setDark] = useState(
     () => document.documentElement.dataset.theme === 'dark',
   );
+
+  useEffect(() => {
+    function syncTheme(event) {
+      setDark(event.detail === 'dark');
+    }
+    window.addEventListener('portfolio-theme-change', syncTheme);
+    return () => window.removeEventListener('portfolio-theme-change', syncTheme);
+  }, []);
 
   function toggleTheme() {
     const nextTheme = dark ? 'light' : 'dark';

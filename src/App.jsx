@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import CommandMenu from './components/CommandMenu.jsx';
+import ContactSection from './components/ContactSection.jsx';
 import GitHubRepos from './components/GitHubRepos.jsx';
 import {
   ArrowRightIcon,
@@ -9,9 +11,9 @@ import {
   CodeIcon,
   CopyIcon,
   CpuIcon,
-  ExternalLinkIcon,
   GithubIcon,
-  LinkedinIcon,
+  GraduationCapIcon,
+  PrinterIcon,
   SearchIcon,
   SparklesIcon,
 } from './components/Icons.jsx';
@@ -20,7 +22,7 @@ import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectList from './components/ProjectList.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import TagFilter from './components/TagFilter.jsx';
-import { journey, profile, projects, skills, tagLabels } from './data/content.js';
+import { cvRows, journey, profile, projects, skills, tagLabels } from './data/content.js';
 import { toggleSavedProject, useSavedProjects } from './hooks/useSavedProjects.js';
 
 const tags = [...new Set(projects.flatMap((project) => project.tags))];
@@ -76,9 +78,20 @@ function matchProjects({ tag, query }) {
 }
 
 function Hero() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const nameParts = profile.name.split(' ');
   const lastWord = nameParts.pop();
   const leadWords = nameParts.join(' ');
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2400);
+    } catch {
+      setCopiedEmail(false);
+    }
+  }
 
   return (
     <section className="hero shell" id="home" aria-labelledby="home-heading">
@@ -87,6 +100,7 @@ function Hero() {
           <span className="status-dot" aria-hidden="true" />
           {profile.status}
         </p>
+        <p className="hero-eyebrow">{profile.eyebrow}</p>
         <h1 id="home-heading">
           {leadWords} <span>{lastWord}</span>
         </h1>
@@ -106,6 +120,10 @@ function Hero() {
             <GithubIcon size={17} />
             GitHub
           </a>
+          <button className="button button-secondary no-print" type="button" onClick={copyEmail}>
+            {copiedEmail ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+            {copiedEmail ? 'Đã sao chép Email!' : 'Sao chép Email'}
+          </button>
         </div>
         <dl className="hero-highlights">
           {profile.highlights.map(({ value, label }) => (
@@ -139,10 +157,40 @@ function Hero() {
 function About({ onFilter }) {
   return (
     <section className="section shell" aria-labelledby="about-heading" id="about">
-      <div className="section-heading">
-        <span className="section-eyebrow">Tổng quan</span>
-        <h2 id="about-heading">Giới thiệu & Kỹ năng</h2>
-        <p>{profile.bio}</p>
+      <div className="section-heading section-heading-row">
+        <div>
+          <span className="section-eyebrow">Tổng quan & Lý lịch</span>
+          <h2 id="about-heading">Giới thiệu & Năng lực</h2>
+          <p>{profile.bio}</p>
+        </div>
+        <button
+          type="button"
+          className="button button-secondary no-print"
+          onClick={() => window.print()}
+        >
+          <PrinterIcon size={16} />
+          In / Xuất CV (PDF)
+        </button>
+      </div>
+
+      <div className="cv-summary-card">
+        <div className="cv-summary-head">
+          <span className="skill-icon" aria-hidden="true">
+            <GraduationCapIcon size={20} />
+          </span>
+          <div>
+            <h3>Hồ sơ học thuật & Định hướng</h3>
+            <p>{profile.university} · Niên khóa {profile.cohort}</p>
+          </div>
+        </div>
+        <dl className="cv-grid">
+          {cvRows.map(({ label, value, highlight }) => (
+            <div className="cv-cell" key={label}>
+              <dt>{label}</dt>
+              <dd className={highlight ? 'cv-gpa' : undefined}>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <div className="skills-grid">
@@ -160,7 +208,10 @@ function About({ onFilter }) {
               {stack?.length > 0 && (
                 <ul className="skill-stack" aria-label={`Công cụ chính cho ${title}`}>
                   {stack.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item.name}>
+                      <span>{item.name}</span>
+                      {item.badge && <small>{item.badge}</small>}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -186,79 +237,31 @@ function About({ onFilter }) {
       </div>
 
       <div className="journey-block">
-        <h3 className="journey-heading">Hành trình tiếp cận bài toán</h3>
-        <ol className="journey-grid">
-          {journey.map(({ period, title, detail }, index) => (
-            <li className="journey-card" key={period}>
-              <div className="journey-step">
-                <span className="journey-index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="journey-period">{period}</span>
+        <h3 className="journey-heading">Hành trình học thuật & Kỹ thuật</h3>
+        <ol className="timeline">
+          {journey.map(({ period, org, title, detail, tags: stepTags }, index) => (
+            <li className="timeline-item" key={period}>
+              <span className={`timeline-node ${index === journey.length - 1 ? 'is-active' : ''}`} aria-hidden="true" />
+              <div className="timeline-card">
+                <div className="timeline-head">
+                  <div>
+                    <span className="timeline-org">{org}</span>
+                    <h4>{title}</h4>
+                  </div>
+                  <span className="timeline-period">{period}</span>
+                </div>
+                <p>{detail}</p>
+                {stepTags?.length > 0 && (
+                  <div className="timeline-tags">
+                    {stepTags.map((item) => (
+                      <span className="timeline-tag" key={item}>{item}</span>
+                    ))}
+                  </div>
+                )}
               </div>
-              <h4>{title}</h4>
-              <p>{detail}</p>
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [copiedUrl, setCopiedUrl] = useState(false);
-
-  async function copyPortfolioUrl() {
-    const cleanUrl = `${window.location.origin}${window.location.pathname}`;
-    try {
-      await navigator.clipboard.writeText(cleanUrl);
-      setCopiedUrl(true);
-      setTimeout(() => setCopiedUrl(false), 2500);
-    } catch {
-      setCopiedUrl(false);
-    }
-  }
-
-  return (
-    <section className="section shell" aria-labelledby="contact-heading" id="contact">
-      <div className="contact-panel">
-        <div>
-          <span className="section-eyebrow">Kết nối</span>
-          <h2 id="contact-heading">Liên hệ</h2>
-          <p>Kết nối với mình hoặc xem thêm mã nguồn các dự án đang thực hành.</p>
-        </div>
-        <div className="hero-actions">
-          <a
-            className="button button-primary"
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <GithubIcon size={17} />
-            GitHub của Phát
-            <ExternalLinkIcon size={15} />
-          </a>
-          {profile.linkedinUrl && (
-            <a
-              className="button button-secondary"
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <LinkedinIcon size={17} />
-              LinkedIn
-              <ExternalLinkIcon size={15} />
-            </a>
-          )}
-          {profile.email && (
-            <a className="button button-secondary" href={`mailto:${profile.email}`}>
-              Gửi email
-            </a>
-          )}
-          <button className="button button-secondary" type="button" onClick={copyPortfolioUrl}>
-            {copiedUrl ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
-            {copiedUrl ? 'Đã sao chép link' : 'Sao chép link trang'}
-          </button>
-        </div>
       </div>
     </section>
   );
@@ -269,6 +272,7 @@ export default function App() {
   const [searchText, setSearchText] = useState(filters.query);
   const [selectedProject, setSelectedProject] = useState(readProject);
   const [savedOnly, setSavedOnly] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const savedSlugs = useSavedProjects();
   const dialogTrigger = useRef(null);
   const closingWithBack = useRef(false);
@@ -293,6 +297,29 @@ export default function App() {
     if (window.location.hash) {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     }
+  }, []);
+
+  useEffect(() => {
+    function handleShortcut(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
+
+  const toggleThemeQuick = useCallback(() => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem('phat-portfolio-theme', nextTheme);
+    } catch {
+      // Storage may be unavailable.
+    }
+    window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: nextTheme }));
   }, []);
 
   function applyFilters(next) {
@@ -330,7 +357,7 @@ export default function App() {
     toggleSavedProject(slug);
   }
 
-  function openProject(project, trigger) {
+  function openProject(project, trigger = null) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', project.slug);
     url.hash = 'projects';
@@ -363,7 +390,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Đến nội dung chính</a>
-      <SiteHeader />
+      <SiteHeader onOpenCommand={() => setCommandOpen(true)} />
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About onFilter={followSkillLink} />
@@ -373,7 +400,7 @@ export default function App() {
             <h2 id="projects-heading">Dự án</h2>
             <p>Các dự án tiêu biểu về AI, dữ liệu, nhúng ESP32 và web đã công bố trên GitHub.</p>
           </div>
-          <form className="project-search" role="search" onSubmit={submitSearch}>
+          <form className="project-search no-print" role="search" onSubmit={submitSearch}>
             <div className="search-field">
               <label htmlFor="project-query">Tìm dự án</label>
               <div className="search-input-wrap">
@@ -409,7 +436,7 @@ export default function App() {
               </button>
             )}
           </form>
-          <div className="project-filters">
+          <div className="project-filters no-print">
             <TagFilter tags={tags} activeTag={filters.tag} onChange={(tag) => applyFilters({ ...filters, tag })} />
             <button
               type="button"
@@ -447,19 +474,20 @@ export default function App() {
         </section>
         <PhysicsLab />
         <GitHubRepos username={profile.username} githubUrl={profile.githubUrl} />
-        <Contact />
+        <ContactSection />
       </main>
-      <footer className="site-footer">
+      <footer className="site-footer no-print">
         <div className="shell footer-inner">
           <div className="footer-brand-group">
             <a className="site-brand" href="#home">Nguyễn Trọng Phát</a>
-            <p>© 2026 · Portfolio cá nhân</p>
+            <p>© 2026 · Vật lý Kỹ thuật HCMUS · Portfolio cá nhân</p>
           </div>
           <nav className="footer-links" aria-label="Liên kết chân trang">
             <a href="#about">Giới thiệu</a>
             <a href="#projects">Dự án</a>
             <a href="#lab">Mô phỏng</a>
             <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="back-to-top" href="#home">
               Lên đầu trang
               <ArrowUpIcon size={15} />
@@ -467,6 +495,12 @@ export default function App() {
           </nav>
         </div>
       </footer>
+      <CommandMenu
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onOpenProject={(project) => openProject(project, null)}
+        onToggleTheme={toggleThemeQuick}
+      />
       <ProjectDialog
         project={selectedProject}
         saved={savedSlugs.has(selectedProject?.slug)}

@@ -1,59 +1,100 @@
 export const profile = {
   name: 'Nguyễn Trọng Phát',
-  headline: 'AI Systems · Dữ liệu · Nhúng ESP32 & Web',
-  status: 'Vật lý Tin học · 20 kho mã nguồn công khai trên GitHub',
-  location: 'Việt Nam',
-  intro: 'Mình xây dựng các hệ thống thực tế ở giao điểm giữa AI ứng dụng, phân tích dữ liệu, phần mềm nhúng ESP32 và giao diện web — ưu tiên khả năng kiểm chứng, benchmark rõ ràng và vận hành ổn định.',
-  bio: 'Xuất phát từ nền tảng Vật lý Tin học, mình theo đuổi trọn vẹn vòng đời kỹ thuật: từ tín hiệu cảm biến và giao thức nhúng (ESP32, Modbus RTU, MPU6050), qua xử lý dữ liệu và hệ thống AI có đánh giá định lượng, đến giao diện web trực quan cho người dùng.',
+  headline: 'Vật lý Kỹ thuật (HCMUS) · AI Systems · Nhúng ESP32 & Web',
+  status: 'Sẵn sàng cho vị trí Thực tập / Fresher · GMT+7',
+  eyebrow: 'Vật lý Kỹ thuật & Vật lý Tin học · HCMUS (2023 – 2027)',
+  university: 'Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM (HCMUS)',
+  cohort: '2023 – 2027',
+  major: 'Vật lý Kỹ thuật · Vật lý Tin học, Tính toán & Mô phỏng',
+  gpa: '3.08 / 4.0',
+  location: 'TP. Hồ Chí Minh, Việt Nam',
+  email: 'phatnguyen1962005@gmail.com',
+  phone: '+84 797 190 605',
+  phoneRaw: '+84797190605',
+  targetRoles: 'Thực tập sinh / Fresher Mô phỏng Tính toán · AI ứng dụng · Nhúng ESP32 & IoT · Phát triển Web',
+  intro: 'Sinh viên Vật lý Kỹ thuật tại HCMUS (GPA 3.08 / 4.0). Mình xây dựng các hệ thống thực tế ở giao điểm giữa AI ứng dụng, phân tích dữ liệu, phần mềm nhúng ESP32 và giao diện web — ưu tiên benchmark rõ ràng và vận hành ổn định.',
+  bio: 'Xuất phát từ nền tảng Vật lý Tin học, Tính toán và Mô phỏng, mình theo đuổi trọn vẹn vòng đời kỹ thuật: từ tín hiệu cảm biến, thiết kế mạch KiCad và giao thức nhúng (ESP32, Modbus RTU, MPU6050), qua xử lý dữ liệu và hệ thống AI có kiểm chứng định lượng, đến giao diện web trực quan cho người dùng.',
   username: 'phatnguyen196-solverboiz',
   githubUrl: 'https://github.com/phatnguyen196-solverboiz',
-  linkedinUrl: 'https://www.linkedin.com/in/phatnguyen196-solverboiz',
+  linkedinUrl: 'https://www.linkedin.com/in/tr%E1%BB%8Dng-ph%C3%A1t-nguy%E1%BB%85n-6714412bb/',
   highlights: [
-    { value: '20', label: 'Kho mã nguồn công khai' },
+    { value: '3.08 / 4.0', label: 'GPA · Vật lý Kỹ thuật HCMUS' },
+    { value: '20', label: 'Kho mã nguồn công khai GitHub' },
     { value: '4 mảng', label: 'AI · Dữ liệu · ESP32 · Web' },
-    { value: 'Benchmark', label: 'Kiểm chứng định lượng thực tế' },
   ],
 };
 
+export const cvRows = [
+  { label: 'Trường đại học', value: 'ĐH Khoa học Tự nhiên, ĐHQG-HCM (HCMUS) · 2023 – 2027' },
+  { label: 'Chuyên ngành', value: 'Vật lý Kỹ thuật · Vật lý Tin học, Tính toán & Mô phỏng' },
+  { label: 'Điểm tích lũy', value: '3.08 / 4.0', highlight: true },
+  { label: 'Khu vực', value: 'TP. Hồ Chí Minh, Việt Nam (Linh hoạt On-site, Hybrid, Remote)' },
+  { label: 'Vị trí hướng tới', value: 'Mô phỏng Tính toán · AI ứng dụng · Nhúng ESP32 / IoT · Phát triển Web' },
+];
+
 export const skills = [
   {
-    title: 'AI ứng dụng & Hệ thống LLM',
+    title: 'AI ứng dụng & Tính toán khoa học',
     icon: 'code',
-    description: 'Xây dựng streaming LLM gateway, text-to-SQL tiếng Việt, voice agent hỗ trợ ngắt lời (barge-in), OCR cục bộ và review PR tự động.',
-    stack: ['Python', 'JavaScript', 'Vosk / Piper', 'OCR', 'Docker'],
+    description: 'Xây dựng streaming LLM gateway, text-to-SQL tiếng Việt, voice agent hỗ trợ ngắt lời (barge-in), mô phỏng số và review PR tự động.',
+    stack: [
+      { name: 'Python', badge: 'Chính' },
+      { name: 'MATLAB', badge: 'Mô phỏng' },
+      { name: 'C / C++', badge: 'Nền tảng' },
+      { name: 'Vosk / Piper', badge: 'Voice' },
+      { name: 'Docker', badge: 'Sandbox' },
+    ],
     tags: ['ai', 'python'],
   },
   {
     title: 'Dữ liệu & Giao diện Web',
     icon: 'chart',
     description: 'Thiết kế pipeline dữ liệu, phân tích bán lẻ SQL, workbench tra cứu hợp đồng và giao diện web tương tác với React, TypeScript.',
-    stack: ['React', 'TypeScript', 'SQL / SQLite', 'Lakehouse', 'Tailwind CSS'],
+    stack: [
+      { name: 'React / Next.js', badge: 'Web' },
+      { name: 'TypeScript', badge: 'UI' },
+      { name: 'SQL / SQLite', badge: 'Dữ liệu' },
+      { name: 'OriginLab', badge: 'Đồ thị' },
+      { name: 'Lakehouse', badge: 'Pipeline' },
+    ],
     tags: ['web', 'data'],
   },
   {
-    title: 'Nhúng ESP32 & Giao thức công nghiệp',
+    title: 'Nhúng ESP32, PCB & Đo kiểm',
     icon: 'cpu',
-    description: 'Lập trình C trên ESP32 cho gateway RS-485 Modbus RTU – MQTT, cập nhật A/B OTA tự động rollback và ghi nhận xung va chạm MPU6050.',
-    stack: ['C / ESP32', 'Modbus RTU', 'MQTT', 'A/B OTA', 'MPU6050'],
+    description: 'Lập trình C trên ESP32 cho gateway RS-485 Modbus RTU – MQTT, A/B OTA rollback, thiết kế mạch KiCad, dựng hình 3D FreeCAD và đo dao động ký.',
+    stack: [
+      { name: 'ESP32 / MCU', badge: 'Firmware' },
+      { name: 'Modbus RTU · MQTT', badge: 'IoT' },
+      { name: 'KiCad', badge: 'PCB' },
+      { name: 'FreeCAD', badge: '3D CAD' },
+      { name: 'Oscilloscope', badge: 'Đo kiểm' },
+    ],
     tags: ['embedded'],
   },
 ];
 
 export const journey = [
   {
+    period: '2023 – 2027 · HCMUS',
+    org: 'ĐH Khoa học Tự nhiên, ĐHQG-HCM',
+    title: 'Vật lý Kỹ thuật & Tư duy thực nghiệm',
+    detail: 'Nền tảng toán lý, tính toán khoa học, xử lý số liệu OriginLab, thiết kế mạch KiCad, dựng mô hình FreeCAD và đo kiểm tín hiệu thực tế với GPA tích lũy 3.08 / 4.0.',
+    tags: ['HCMUS', 'GPA 3.08/4.0', 'KiCad', 'MATLAB'],
+  },
+  {
     period: 'Nhúng & Thiết bị',
+    org: 'ESP32 Industrial & Sensor Labs',
     title: 'Lab ESP32, Modbus RTU & MPU6050',
     detail: 'Xây dựng bộ lab C trên ESP32 gồm gateway RS-485 Modbus RTU sang MQTT có phát hiện dữ liệu cũ, A/B OTA tự động rollback và bộ ghi xung va chạm tiền kích hoạt.',
+    tags: ['C / ESP32', 'Modbus RTU', 'A/B OTA', 'MPU6050'],
   },
   {
-    period: 'Dữ liệu & AI tiếng Việt',
-    title: 'Benchmark Text-to-SQL, OCR & Voice',
-    detail: 'Phát triển Market Lens SQL (benchmark 100 câu hỏi), Clause Atlas (80 kịch bản trích dẫn theo trang), Paper Tally OCR hóa đơn và TableTalk VI giọng nói thời gian thực.',
-  },
-  {
-    period: 'Hạ tầng & DevTools',
-    title: 'LLM Gateway, PR Verification & Web',
-    detail: 'Triển khai Switchboard Inference (tiered routing, semantic cache, failover, Prometheus), Proofline (kiểm chứng PR trong Docker) và giao diện React/TypeScript.',
+    period: 'AI, Dữ liệu & Web',
+    org: '20 Open-source Repositories',
+    title: 'Benchmark AI tiếng Việt, LLM Gateway & Web',
+    detail: 'Phát triển TableTalk VI, Switchboard Inference, Market Lens SQL (100 câu benchmark), Clause Atlas (80 kịch bản), Proofline (Docker PR verification) và React/TypeScript.',
+    tags: ['Python', 'Text-to-SQL', 'LLM Gateway', 'React'],
   },
 ];
 

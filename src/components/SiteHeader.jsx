@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CommandIcon } from './Icons.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const navLinks = [
@@ -9,7 +10,7 @@ const navLinks = [
   { id: 'contact', label: 'Liên hệ' },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ onOpenCommand }) {
   const [activeId, setActiveId] = useState('');
   const [progress, setProgress] = useState(0);
 
@@ -61,7 +62,10 @@ export default function SiteHeader() {
         <div className="scroll-progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <div className="shell nav-inner">
-        <a className="site-brand" href="#home">Nguyễn Trọng Phát</a>
+        <a className="site-brand" href="#home">
+          <span className="brand-dot" aria-hidden="true" />
+          Nguyễn Trọng Phát
+        </a>
         <nav className="site-nav" aria-label="Điều hướng chính">
           {navLinks.map(({ id, label }) => {
             const isActive = activeId === id;
@@ -77,7 +81,19 @@ export default function SiteHeader() {
             );
           })}
         </nav>
-        <ThemeToggle />
+        <div className="header-actions">
+          <button
+            type="button"
+            className="cmd-trigger"
+            onClick={onOpenCommand}
+            aria-label="Mở bảng lệnh nhanh (Ctrl+K)"
+            title="Bảng lệnh nhanh (Ctrl+K)"
+          >
+            <CommandIcon size={14} />
+            <span>K</span>
+          </button>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
