@@ -1,41 +1,42 @@
-# Nguyễn Trọng Phát · Portfolio React
+# Portfolio React · Nguyễn Trọng Phát
 
-Portfolio một trang dùng React, Vite và Tailwind CSS. Nội dung tiếng Việt gồm giới thiệu, kỹ năng, dự án, các repo GitHub công khai và liên hệ. Bản App Router có repo và cấu hình Vercel riêng tại [phat-portfolio-nextjs](https://github.com/phatnguyen196-solverboiz/phat-portfolio-nextjs).
+Website một trang bằng React, Vite, JavaScript và Tailwind CSS. Nội dung tiếng Anh gồm hồ sơ, kỹ năng, dự án AI, dữ liệu, ESP32, web và thông tin liên hệ.
 
-## Chạy trên máy
+- [Mở website trên Vercel](https://phat-portfolio-react.vercel.app/)
+- [Xem mã nguồn bản Next.js](https://github.com/phatnguyen196-solverboiz/phat-portfolio-nextjs)
 
-Cần Node.js 24 và npm.
+![Trang chủ portfolio React](docs/preview.webp)
+
+## Xem tính năng
+
+| Mở trên Vercel | Kết quả |
+| --- | --- |
+| [Tìm Clause Atlas trong nhóm Web](https://phat-portfolio-react.vercel.app/?tag=web&q=clause+atlas#projects) | Mục **Projects** giữ từ khóa và bộ lọc trên URL để tải lại hoặc chia sẻ. |
+| [Mở thẳng chi tiết Clause Atlas](https://phat-portfolio-react.vercel.app/?project=clause-atlas#projects) | Mở hộp chi tiết. Dùng **Copy link** để chia sẻ và phím Esc để đóng. |
+| [Mở Lab](https://phat-portfolio-react.vercel.app/#lab) | Chỉnh thông số con lắc và xem đồ thị góc theo thời gian. |
+| [Xem hồ sơ và tải CV](https://phat-portfolio-react.vercel.app/#about) | Chọn **Download AI Engineer CV** để tải PDF. |
+| [Xem liên hệ](https://phat-portfolio-react.vercel.app/#contact) | Xem các kênh liên hệ trực tiếp. |
+
+Dùng **Ctrl+K** hoặc **⌘K** để tìm nhanh trang, dự án và thao tác như tải CV hoặc đổi theme. Bấm **Save** trên một dự án rồi chọn **Saved** để xem danh sách đã lưu. Trình duyệt ghi lại các dự án đã lưu và lựa chọn giao diện sáng/tối.
+
+## Chạy và build
+
+Yêu cầu Node.js 24 và npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-`npm run lint` kiểm tra mã nguồn. `npm run build` ghi bản production vào `dist/`. Dùng `npm run preview` để xem bản đã build.
+Mở địa chỉ Vite in trong terminal. Chạy `npm run lint` để kiểm tra mã nguồn, `npm run build` để tạo `dist/`, rồi `npm run preview` để xem bản build.
 
-## Deploy trên Vercel
+Để triển khai, import repo vào Vercel với preset **Vite**. Lệnh build và thư mục đầu ra đã có trong `vercel.json`. Mục GitHub dùng API công khai.
 
-1. Trong Vercel, chọn **Add New → Project**, rồi import [phat-portfolio-react](https://github.com/phatnguyen196-solverboiz/phat-portfolio-react).
-2. Chọn **Vite**. Giữ **Root Directory** là thư mục gốc của repo. Cấu hình có sẵn dùng `npm run build` và thư mục `dist`. Chọn **Deploy**.
+## Cấu trúc mã nguồn
 
-Có thể chạy `npx vercel --prod` trong thư mục repo nếu đã dùng Vercel CLI. Phần GitHub dùng dữ liệu công khai, không cần token hay biến môi trường.
-
-## Cập nhật nội dung
-
-Sửa `src/data/content.js` để đổi tên hiển thị, giới thiệu, kỹ năng, dự án hoặc cập nhật các liên kết liên hệ muốn công khai. Đặt ảnh vào `public/images/` và cập nhật `image`, `imageAlt` trong dữ liệu. Mỗi dự án cần một `slug` duy nhất, các `tags` và phần nội dung `sections`.
-
-## Các quyết định triển khai
-
-- `App` giữ tag và từ khóa tiếng Việt đang dùng. `ProjectList` và `ProjectCard` nhận dữ liệu qua props. Tham số `?tag=web&q=dashboard#projects` cho phép chia sẻ kết quả và nút Back khôi phục bộ lọc từ URL.
-- `ProjectDialog` mở trực tiếp từ `?project=portfolio#projects`. Nút **Sao chép liên kết** chia sẻ đúng dự án. Khi đóng bằng `Esc` hoặc nút **Đóng**, bộ lọc được giữ và focus quay lại vị trí phù hợp.
-- **Lưu** và **Đã lưu** dùng `localStorage`, đồng bộ giữa các tab mở cùng địa chỉ. Giữ `slug` ổn định để các link đã chia sẻ và lựa chọn đã lưu tiếp tục hoạt động sau khi cập nhật nội dung.
-- `useRepos` dùng lại kết quả trong 15 phút. Kết quả cũ được hiển thị trong lúc tải lại hoặc khi GitHub lỗi, tối đa 24 giờ. Request có timeout và chỉ tự thử lại với lỗi tạm thời.
-- Trạng thái sáng/tối lưu trên trình duyệt. CSS sẽ hiển thị theme đã lưu trước khi React được tải xong.
-
-## Kiểm tra sau khi deploy
-
-1. Mở trang trên điện thoại. Tìm phần giới thiệu, dự án và liên hệ từ điều hướng.
-2. Chọn **Web**, tìm `nhiet do` và kiểm tra chỉ còn Dashboard nhiệt độ. Sao chép link đã lọc vào tab khác và thử Back. Tìm một từ không khớp rồi bấm **Xóa bộ lọc**.
-3. Mở một dự án, sao chép liên kết rồi mở ở tab khác để kiểm tra đúng hộp chi tiết. Dùng `Esc` để đóng và kiểm tra focus.
-4. Lưu một dự án, bật **Đã lưu** rồi tải lại để kiểm tra danh sách vẫn được lưu. Thử bỏ lưu từ tab khác.
-5. Chuyển sang theme tối rồi tải lại. Kiểm tra mục GitHub khi có dữ liệu và khi kết nối bị gián đoạn.
+| Vị trí | Nội dung |
+| --- | --- |
+| [`src/App.jsx`](src/App.jsx) | Bố cục, bộ lọc và điều hướng tới chi tiết dự án qua URL. |
+| [`src/components/`](src/components/) | Thẻ dự án, hộp chi tiết, command palette, Lab và mục liên hệ. |
+| [`src/hooks/`](src/hooks/) | `useRepos` tải và lưu tạm dữ liệu GitHub. `useSavedProjects` lưu danh sách dự án giữa các tab. |
+| [`src/data/content.js`](src/data/content.js) · [`public/`](public/) | Dữ liệu hồ sơ và dự án, ảnh minh họa và CV. |
