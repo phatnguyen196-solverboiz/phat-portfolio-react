@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Website cá nhân của Nguyễn Trọng Phát, nơi giới thiệu kỹ năng, dự án và quá trình học phát triển web." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nguyễn Trọng Phát · Portfolio cá nhân" />
+    <meta property="og:description" content="Giới thiệu, kỹ năng và các dự án của Nguyễn Trọng Phát." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('phat-portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // The React theme button also works without storage.
+      }
+    </script>
+    <title>Nguyễn Trọng Phát · Portfolio cá nhân</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Vui lòng bật JavaScript để xem portfolio React của Phát.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
