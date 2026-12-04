@@ -5,6 +5,7 @@ import ProjectList from './components/ProjectList.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import TagFilter from './components/TagFilter.jsx';
 import { profile, projects, skills, tagLabels } from './data/content.js';
+import { toggleSavedProject, useSavedProjects } from './hooks/useSavedProjects.js';
 
 const tags = [...new Set(projects.flatMap((project) => project.tags))];
 const featuredFirst = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
@@ -18,8 +19,14 @@ function readFilters() {
   };
 }
 
+function readProject() {
+  const slug = new URLSearchParams(window.location.search).get('project');
+  return projects.find((project) => project.slug === slug) ?? null;
+}
+
 function projectFilterUrl({ tag, query = '' }) {
   const url = new URL(window.location.href);
+  url.searchParams.delete('project');
   if (tag === 'all') url.searchParams.delete('tag');
   else url.searchParams.set('tag', tag);
   if (query) url.searchParams.set('q', query);
@@ -120,19 +127,26 @@ function Contact() {
 export default function App() {
   const [filters, setFilters] = useState(readFilters);
   const [searchText, setSearchText] = useState(filters.query);
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(readProject);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const savedSlugs = useSavedProjects();
   const dialogTrigger = useRef(null);
+  const closingWithBack = useRef(false);
   const searchInput = useRef(null);
-  const shownProjects = matchProjects(filters);
+  const savedFilter = useRef(null);
+  const shownProjects = matchProjects(filters).filter((project) => !savedOnly || savedSlugs.has(project.slug));
+  const noSavedProjects = savedOnly && savedSlugs.size === 0;
 
   useEffect(() => {
-    function syncFilters() {
+    function syncLocation() {
       const current = readFilters();
       setFilters(current);
       setSearchText(current.query);
+      setSelectedProject(readProject());
+      closingWithBack.current = false;
     }
-    window.addEventListener('popstate', syncFilters);
-    return () => window.removeEventListener('popstate', syncFilters);
+    window.addEventListener('popstate', syncLocation);
+    return () => window.removeEventListener('popstate', syncLocation);
   }, []);
 
   useEffect(() => {
@@ -163,6 +177,7 @@ export default function App() {
   function followSkillLink(event, tag) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    setSavedOnly(false);
     applyFilters({ tag, query: '' });
     setSearchText('');
     const projectsSection = document.getElementById('projects');
@@ -170,14 +185,39 @@ export default function App() {
     projectsSection.scrollIntoView({ block: 'start' });
   }
 
+  function toggleSavedCard(slug) {
+    if (savedOnly && savedSlugs.has(slug)) savedFilter.current?.focus();
+    toggleSavedProject(slug);
+  }
+
   function openProject(project, trigger) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', project.slug);
+    url.hash = 'projects';
+    window.history.pushState({ projectDialog: true }, '', url);
     dialogTrigger.current = trigger;
     setSelectedProject(project);
   }
 
   function closeProject() {
+    if (closingWithBack.current) return;
+    if (window.history.state?.projectDialog) {
+      closingWithBack.current = true;
+      window.history.back();
+      return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    window.history.replaceState(window.history.state, '', url);
     setSelectedProject(null);
-    dialogTrigger.current?.focus();
+  }
+
+  function restoreProjectFocus() {
+    const trigger = dialogTrigger.current;
+    const target = trigger?.isConnected ? trigger : document.getElementById('projects');
+    target?.focus({ preventScroll: true });
+    dialogTrigger.current = null;
   }
 
   return (
@@ -213,15 +253,38 @@ export default function App() {
               </button>
             )}
           </form>
-          <TagFilter tags={tags} activeTag={filters.tag} onChange={(tag) => applyFilters({ ...filters, tag })} />
+          <div className="project-filters">
+            <TagFilter tags={tags} activeTag={filters.tag} onChange={(tag) => applyFilters({ ...filters, tag })} />
+            <button
+              type="button"
+              className="filter-chip saved-filter"
+              aria-pressed={savedOnly}
+              onClick={() => setSavedOnly((current) => !current)}
+              ref={savedFilter}
+            >
+              Đã lưu <span aria-hidden="true">{savedSlugs.size}</span>
+            </button>
+          </div>
           <p className="results-count" role="status">{shownProjects.length} dự án</p>
           {shownProjects.length > 0 ? (
-            <ProjectList projects={shownProjects} onOpen={openProject} />
+            <ProjectList
+              projects={shownProjects}
+              savedSlugs={savedSlugs}
+              onOpen={openProject}
+              onToggleSaved={toggleSavedCard}
+            />
           ) : (
             <div className="empty-state">
-              <p>Chưa tìm thấy dự án phù hợp.</p>
-              <button className="project-action" type="button" onClick={() => clearSearch('all')}>
-                Xóa bộ lọc
+              <p>{noSavedProjects ? 'Bạn chưa lưu dự án nào.' : 'Chưa tìm thấy dự án phù hợp.'}</p>
+              <button
+                className="project-action"
+                type="button"
+                onClick={() => {
+                  if (noSavedProjects) setSavedOnly(false);
+                  clearSearch('all');
+                }}
+              >
+                {noSavedProjects ? 'Xem tất cả dự án' : 'Xóa bộ lọc'}
               </button>
             </div>
           )}
@@ -236,7 +299,13 @@ export default function App() {
           <a href={profile.githubUrl}>GitHub</a>
         </div>
       </footer>
-      <ProjectDialog project={selectedProject} onClose={closeProject} />
+      <ProjectDialog
+        project={selectedProject}
+        saved={savedSlugs.has(selectedProject?.slug)}
+        onToggleSaved={toggleSavedProject}
+        onDismiss={closeProject}
+        onClose={restoreProjectFocus}
+      />
     </>
   );
 }

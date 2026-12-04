@@ -1,4 +1,5 @@
 import { tagLabels } from '../data/content.js';
+import SaveProjectButton from './SaveProjectButton.jsx';
 
 export function ProjectTags({ tags }) {
   return (
@@ -10,7 +11,7 @@ export function ProjectTags({ tags }) {
   );
 }
 
-export default function ProjectCard({ project, onOpen }) {
+export default function ProjectCard({ project, saved, onOpen, onToggleSaved }) {
   return (
     <article className="project-card">
       <img
@@ -26,15 +27,18 @@ export default function ProjectCard({ project, onOpen }) {
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <ProjectTags tags={project.tags} />
-        <button
-          className="project-action"
-          type="button"
-          onClick={(event) => onOpen(project, event.currentTarget)}
-          aria-label={`Xem chi tiết: ${project.title}`}
-          aria-haspopup="dialog"
-        >
-          Xem chi tiết
-        </button>
+        <div className="project-actions">
+          <button
+            className="project-action"
+            type="button"
+            onClick={(event) => onOpen(project, event.currentTarget)}
+            aria-label={`Xem chi tiết: ${project.title}`}
+            aria-haspopup="dialog"
+          >
+            Xem chi tiết
+          </button>
+          <SaveProjectButton project={project} saved={saved} onToggle={onToggleSaved} />
+        </div>
       </div>
     </article>
   );

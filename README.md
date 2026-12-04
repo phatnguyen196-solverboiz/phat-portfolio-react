@@ -1,6 +1,6 @@
 # Nguyễn Trọng Phát · Portfolio React
 
-Portfolio một trang dùng React, Vite và Tailwind CSS. Nội dung tiếng Việt gồm giới thiệu, kỹ năng, dự án, các repo GitHub công khai và liên hệ.
+Portfolio một trang dùng React, Vite và Tailwind CSS. Nội dung tiếng Việt gồm giới thiệu, kỹ năng, dự án, các repo GitHub công khai và liên hệ. Bản App Router có repo và cấu hình Vercel riêng tại [phat-portfolio-nextjs](https://github.com/phatnguyen196-solverboiz/phat-portfolio-nextjs).
 
 ## Chạy trên máy
 
@@ -15,9 +15,8 @@ npm run dev
 
 ## Deploy trên Vercel
 
-1. Đẩy nội dung thư mục repo này lên một GitHub repo riêng.
-2. Trong Vercel, chọn **Add New → Project**, rồi import repo đó.
-3. Chọn **Vite**. Giữ **Root Directory** là thư mục gốc của repo. Cấu hình có sẵn dùng `npm run build` và thư mục `dist`. Chọn **Deploy**.
+1. Trong Vercel, chọn **Add New → Project**, rồi import [phat-portfolio-react](https://github.com/phatnguyen196-solverboiz/phat-portfolio-react).
+2. Chọn **Vite**. Giữ **Root Directory** là thư mục gốc của repo. Cấu hình có sẵn dùng `npm run build` và thư mục `dist`. Chọn **Deploy**.
 
 Có thể chạy `npx vercel --prod` trong thư mục repo nếu đã dùng Vercel CLI. Phần GitHub dùng dữ liệu công khai, không cần token hay biến môi trường.
 
@@ -28,13 +27,15 @@ Sửa `src/data/content.js` để đổi tên hiển thị, giới thiệu, kỹ
 ## Các quyết định triển khai
 
 - `App` giữ tag và từ khóa tiếng Việt đang dùng. `ProjectList` và `ProjectCard` nhận dữ liệu qua props. Tham số `?tag=web&q=dashboard#projects` cho phép chia sẻ kết quả và nút Back khôi phục bộ lọc từ URL.
-- `ProjectDialog` dùng hộp thoại HTML gốc. Có thể đóng bằng `Esc` hoặc nút Đóng, rồi focus quay lại nút đã mở hộp thoại.
-- `useRepos` lấy dữ liệu GitHub công khai và phân biệt đang tải, lỗi, rỗng và có dữ liệu. Khi GitHub giới hạn lượt gọi, phần dự án do Phát tự chọn vẫn hiển thị.
+- `ProjectDialog` mở trực tiếp từ `?project=portfolio#projects`. Nút **Sao chép liên kết** chia sẻ đúng dự án. Khi đóng bằng `Esc` hoặc nút **Đóng**, bộ lọc được giữ và focus quay lại vị trí phù hợp.
+- **Lưu** và **Đã lưu** dùng `localStorage`, đồng bộ giữa các tab mở cùng địa chỉ. Giữ `slug` ổn định để các link đã chia sẻ và lựa chọn đã lưu tiếp tục hoạt động sau khi cập nhật nội dung.
+- `useRepos` dùng lại kết quả trong 15 phút. Kết quả cũ được hiển thị trong lúc tải lại hoặc khi GitHub lỗi, tối đa 24 giờ. Request có timeout và chỉ tự thử lại với lỗi tạm thời.
 - Trạng thái sáng/tối lưu trên trình duyệt. CSS sẽ hiển thị theme đã lưu trước khi React được tải xong.
 
 ## Kiểm tra sau khi deploy
 
 1. Mở trang trên điện thoại. Tìm phần giới thiệu, dự án và liên hệ từ điều hướng.
 2. Chọn **Web**, tìm `nhiet do` và kiểm tra chỉ còn Dashboard nhiệt độ. Sao chép link đã lọc vào tab khác và thử Back. Tìm một từ không khớp rồi bấm **Xóa bộ lọc**.
-3. Dùng phím Tab tới nút xem chi tiết, nhấn Enter rồi Esc. Kiểm tra focus quay về nút mở.
-4. Chuyển sang theme tối rồi tải lại. Kiểm tra mục GitHub khi có dữ liệu và khi kết nối bị gián đoạn.
+3. Mở một dự án, sao chép liên kết rồi mở ở tab khác để kiểm tra đúng hộp chi tiết. Dùng `Esc` để đóng và kiểm tra focus.
+4. Lưu một dự án, bật **Đã lưu** rồi tải lại để kiểm tra danh sách vẫn được lưu. Thử bỏ lưu từ tab khác.
+5. Chuyển sang theme tối rồi tải lại. Kiểm tra mục GitHub khi có dữ liệu và khi kết nối bị gián đoạn.
